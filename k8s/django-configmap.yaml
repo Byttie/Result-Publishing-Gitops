@@ -14,4 +14,4 @@ data:
   RESULT_CACHE_TTL: "300"
   DJANGO_DEBUG: "false"
   DJANGO_ALLOWED_HOSTS: "*"
-  DJANGO_CSRF_TRUSTED_ORIGINS: "http://localhost,http://localhost:8000,http://localhost:3000,http://13.201.124.65.nip.io"
+  DJANGO_CSRF_TRUSTED_ORIGINS: "http://localhost,http://localhost:8000,http://localhost:3000,http://13.234.114.38.nip.io"
