@@ -1,0 +1,9 @@
+# Never commit credentials
+.env
+*.env
+*.pem
+*.key
+
+# Terraform state can contain secrets
+*.tfstate
+*.tfstate.*

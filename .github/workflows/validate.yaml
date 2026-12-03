@@ -1,0 +1,13 @@
+name: Validate manifests
+
+# Checks that the kustomization still builds before Argo CD tries to sync it. (Safety Check/ Optional)
+on:
+  push:
+  pull_request:
+
+jobs:
+  kustomize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: kubectl kustomize k8s > /dev/null

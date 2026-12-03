@@ -1,0 +1,25 @@
+# Argo CD Application: watches k8s/ in this repo and keeps the cluster in sync with it.
+# Apply once:  kubectl apply -f argocd/application.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: result-publishing
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Byttie/Result-Publishing-Gitops.git
+    targetRevision: main
+    path: k8s
+  destination:
+    server: https://kubernetes.default.svc   # the cluster Argo CD runs in
+  syncPolicy:
+    automated:
+      prune: true      # delete resources that were removed from Git
+      selfHeal: true   # undo manual changes made in the cluster
+    retry:
+      limit: 5
+      backoff:
+        duration: 10s
+        factor: 2
+        maxDuration: 3m
