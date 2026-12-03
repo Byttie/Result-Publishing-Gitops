@@ -18,7 +18,7 @@ resources:
 images:
 - name: backend
   newName: rag1b/rpw-backend
-  newTag: 82bd734
+  newTag: cb48169
 - name: frontend
   newName: rag1b/rpw-frontend
-  newTag: 82bd734
+  newTag: cb48169
