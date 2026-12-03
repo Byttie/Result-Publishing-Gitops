@@ -2,12 +2,12 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-  - Database.yaml
-  - Redis.yaml
-  - django-configmap.yaml
-  - Backend.yaml
-  - Frontend.yaml
-  - Ingress.yaml
+- Database.yaml
+- Redis.yaml
+- django-configmap.yaml
+- Backend.yaml
+- Frontend.yaml
+- Ingress.yaml
 
 # Secrets are NOT in Git. Create them once in the cluster before the first sync:
 #   kubectl create secret generic backend-secret  -n app           --from-env-file=backend.env
@@ -16,9 +16,9 @@ resources:
 # The manifests use the placeholder names "backend" and "frontend".
 # CI updates newTag to the short commit SHA after pushing the images; Argo CD then syncs.
 images:
-  - name: backend
-    newName: rag1b/rpw-backend
-    newTag: "1.0"
-  - name: frontend
-    newName: rag1b/rpw-frontend
-    newTag: "1.0"
+- name: backend
+  newName: rag1b/rpw-backend
+  newTag: cb48169
+- name: frontend
+  newName: rag1b/rpw-frontend
+  newTag: cb48169
