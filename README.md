@@ -40,7 +40,7 @@ Sync order (sync waves): Postgres, Redis, ConfigMap, Services (wave 0) → migra
 1. **Ingress controller**
    ```bash
    helm upgrade --install nginx-ingress oci://ghcr.io/nginx/charts/nginx-ingress --version 2.8.0 \
-     -n nginx-ingress --create-namespace -f bootstrap/nginx-ingress-values.yaml
+     -n nginx-ingress --create-namespace -f bootstrap/nginx-ingress-values.yaml --skip-schema-validation
    ```
 2. **Namespaces and Secrets** (values come from local env files that are never committed)
    ```bash
